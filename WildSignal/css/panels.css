@@ -1,0 +1,394 @@
+#panel-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #09131486;
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+#panel {
+  width: min(580px, 100%);
+  max-height: 90dvh;
+  overflow: auto;
+  background: linear-gradient(135deg, #1e2a2b, #131e20 80%);
+  border: 1px solid #a7b3944f;
+  border-radius: 8px;
+  padding: 26px 30px 30px;
+  box-shadow: 0 20px 90px #06100e55;
+  scrollbar-color: #59685c transparent;
+}
+
+.panel-top,
+.panel-row,
+.setting-row,
+.chat-status,
+.journal-head,
+.find,
+.journal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.panel-top {
+  margin-bottom: 22px;
+}
+
+.panel-top .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #bac2b6;
+}
+
+.panel-top .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+
+.dim {
+  opacity: 0.45;
+}
+
+.short-line {
+  width: 16px;
+}
+
+#panel h2 {
+  font: 500 41px/1.08 var(--serif);
+  letter-spacing: -2px;
+  margin: 0 0 9px;
+  color: #f4edda;
+}
+
+#panel p.lede,
+#panel .note-body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b3c0b9;
+  margin: 0 0 22px;
+}
+
+.panel-section-title,
+.journal-label {
+  font: 9px var(--mono);
+  letter-spacing: 1.65px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.panel-section-title {
+  margin: 23px 0 12px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 25px;
+}
+
+.guide-grid > div,
+.setting-row,
+.find {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+}
+
+.guide-grid > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #cad1c7;
+}
+
+.guide-grid kbd {
+  margin: 0;
+}
+
+.panel-note {
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-left: 2px solid #cdbb7d;
+  background: #d0ba7d09;
+  line-height: 1.55;
+  font-size: 13px;
+  color: #c5ccbd;
+}
+
+.setting-row > div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.setting-row b,
+.journal-row b {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.setting-row small,
+.journal-row small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.setting-row input[type='range'] {
+  width: 115px;
+  accent-color: var(--gold);
+}
+
+.setting-row output {
+  font: 10px var(--mono);
+  color: var(--gold);
+  width: 40px;
+  text-align: right;
+}
+
+.range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.setting-row select,
+.small-btn,
+.tabs button,
+.chat-chips button {
+  background: #1f2c2b;
+  border: 1px solid var(--line);
+  color: #cfdbcb;
+  border-radius: 4px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.small-btn:hover,
+.tabs button:hover,
+.chat-chips button:hover {
+  border-color: #c5b37b;
+}
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.tabs button.active {
+  border-color: #d4bf7d;
+  color: var(--gold);
+  background: #cfb97610;
+}
+
+.journal-row {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.journal-row .site-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #a1b4900b;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--gold);
+}
+
+.journal-row > div:nth-child(2) {
+  flex: 1;
+}
+
+.journal-row small {
+  display: block;
+  margin-top: 2px;
+}
+
+.journal-row p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b1bfb4;
+  margin: 5px 0 0;
+}
+
+.journal-row .small-btn {
+  padding: 6px 8px;
+  min-width: 43px;
+}
+
+.find {
+  font-size: 13px;
+  color: #c8d2c5;
+}
+
+.find small {
+  font: 9px var(--mono);
+  color: var(--muted);
+}
+
+.find .icon {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.journal-head .journal-label {
+  border: 1px solid #adab7855;
+  padding: 6px 8px;
+  border-radius: 3px;
+}
+
+.chat-status {
+  justify-content: flex-start;
+  gap: 8px;
+  font: 9px var(--mono);
+  letter-spacing: 0.7px;
+  color: var(--muted);
+  margin: 12px 0 16px;
+}
+
+.messages {
+  overflow: auto;
+  max-height: 38vh;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px 8px;
+  scrollbar-color: #52665a transparent;
+}
+
+.bubble {
+  padding: 12px 14px;
+  line-height: 1.55;
+  font-size: 13px;
+  max-width: 94%;
+  color: #d5ded1;
+  background: #22312f;
+  border: 1px solid #b8c4ad1f;
+  border-radius: 2px 9px 9px 9px;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: #464431;
+  border-color: #d8c18136;
+  border-radius: 9px 2px 9px 9px;
+}
+
+.bubble label {
+  font: 8px var(--mono);
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: 1.5px;
+}
+
+.chat-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 13px 0;
+}
+
+.chat-chips button {
+  font-size: 11px;
+  border-radius: 12px;
+  padding: 5px 9px;
+}
+
+.chat-form {
+  display: flex;
+  gap: 7px;
+}
+
+.chat-form input {
+  min-width: 0;
+  flex: 1;
+  background: #101b1d;
+  color: #f0f2df;
+  border: 1px solid #a1b3a244;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.chat-form button {
+  border-radius: 4px;
+  width: 42px;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.chat-form button:disabled {
+  opacity: 0.45;
+}
+
+.pause-actions {
+  display: grid;
+  gap: 9px;
+}
+
+.pause-actions button {
+  justify-content: flex-start;
+}
+
+.pause-actions .primary .icon:last-child {
+  margin-left: auto;
+}
+
+.note-body {
+  font-family: var(--serif);
+  font-size: 21px !important;
+  color: #dcd7bf !important;
+}
+
+.panel-bottom {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.panel-bottom button {
+  height: 40px;
+}
+
+.failure {
+  max-width: 420px;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 570px) {
+  #panel {
+    padding: 19px;
+  }
+
+  .guide-grid {
+    gap: 0 15px;
+  }
+
+  .panel-top .eyebrow {
+    font-size: 7px;
+  }
+
+  .setting-row input[type='range'] {
+    width: 78px;
+  }
+
+  #panel h2 {
+    font-size: 35px;
+  }
+
+  .range-wrap {
+    gap: 2px;
+  }
+
+  .panel-top {
+    margin-bottom: 15px;
+  }
+}

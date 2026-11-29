@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101818" />
+    <meta
+      name="description"
+      content="Enter the Verdant Frontier, a living alpine world. Explore forgotten ruins, chart five regions, and travel with Wisp, your field companion."
+    />
+    <title>Wildsignal — The Verdant Frontier</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/panels.css" />
+    <script type="importmap">
+      {"imports":{"three":"./js/vendor/three.module.min.js"}}
+    </script>
+  </head>
+  <body data-mode="menu">
+    <main id="app">
+      <div id="viewport" aria-label="Live 3D alpine world"></div>
+      <div class="cinema-shade"></div>
+      <div class="grain"></div>
+      <header class="masthead">
+        <div class="brand"><img src="assets/mark.svg" alt="" /><span>WILDSIGNAL</span></div>
+        <span class="brand-label">EXPLORATION ENGINE</span>
+        <nav aria-label="Main navigation">
+          <button id="overview" class="nav-active">Overview</button
+          ><button data-panel="journal">Field journal</button><button data-panel="settings">Settings</button>
+        </nav>
+        <div class="system"><i></i> SYSTEM ONLINE</div>
+        <button class="icon-btn sound-toggle" id="mute" aria-label="Enable audio" title="Toggle audio">
+          <i data-icon="volumeOff"></i>
+        </button>
+      </header>
+      <section id="menu" aria-label="Expedition overview">
+        <div class="hero">
+          <div class="eyebrow">
+            <span class="exp-tag">EXP. 001</span><span class="eyeline"></span> OPEN-WORLD EXPLORATION
+          </div>
+          <h1>The Verdant<br /><em>Frontier</em><span class="title-point">.</span></h1>
+          <p>
+            A land of quiet wonders and forgotten places.<br />Find your own path, with an AI companion at
+            your side.
+          </p>
+          <div class="hero-actions">
+            <button id="play" class="primary">
+              <i data-icon="play"></i><span>Enter world</span><i data-icon="arrowRight"></i></button
+            ><button class="secondary" data-panel="guide"><i data-icon="keyboard"></i> Field guide</button>
+          </div>
+        </div>
+        <div id="landmark-tag" class="landmark-tag">
+          <span class="map-pin"><i data-icon="flag"></i></span>
+          <div><small>LANDMARK SIGNAL</small><b id="landmark-label">Lumen Lake</b></div>
+        </div>
+        <div class="view-caption">
+          <div class="live-dot"></div>
+          LIVE WORLD VIEW <span class="caption-rule"></span><span id="view-name">Lumen Overlook</span>
+        </div>
+        <div class="view-selector">
+          <button id="prev-view" aria-label="Previous viewpoint"><i data-icon="chevronLeft"></i></button
+          ><span><b id="view-index">01</b> <em>/</em> 05</span
+          ><button id="next-view" aria-label="Next viewpoint"><i data-icon="chevronRight"></i></button>
+        </div>
+      </section>
+      <section id="telemetry" aria-label="Expedition telemetry">
+        <div class="telemetry-inner">
+          <article class="instrument">
+            <div class="instrument-art map-art">
+              <svg viewBox="0 0 80 64" aria-hidden="true">
+                <g id="contours"></g>
+                <path d="m43 25 5 14-7-4-7 2z" fill="#dfc675" />
+              </svg>
+            </div>
+            <div>
+              <label>ACTIVE REGION</label><strong>Halcyon Reach</strong
+              ><small><i data-icon="pin"></i> Northern highlands</small>
+            </div>
+          </article>
+          <button class="instrument companion-instrument" data-panel="chat">
+            <div class="instrument-art wisp-art">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <g fill="none" stroke="#c4ab6a">
+                  <path d="M32 5 45 29 32 57 19 29z" />
+                  <path d="m32 5 5 24-5 28-5-28zM19 29l13 6 13-6M16 22l-4 9 8 4m28-13 4 9-8 4" />
+                  <ellipse cx="32" cy="31" rx="25" ry="7" transform="rotate(-21 32 31)" />
+                </g>
+                <path d="m32 15 4 15-4 12-4-12z" fill="#d9ce95" />
+              </svg>
+            </div>
+            <div>
+              <label>AI COMPANION</label><strong>Wisp <span class="tiny-online"></span></strong
+              ><small>Field link established</small>
+            </div>
+            <i class="sub-arrow" data-icon="arrowUpRight"></i>
+          </button>
+          <button class="instrument progress-instrument" data-panel="journal">
+            <div class="progress-dial">
+              <svg viewBox="0 0 56 56" aria-hidden="true">
+                <circle cx="28" cy="28" r="23" />
+                <circle id="progress-arc" cx="28" cy="28" r="23" /></svg
+              ><span id="pct">0<span>%</span></span>
+            </div>
+            <div>
+              <label>EXPLORATION</label><strong>Field progress</strong
+              ><small id="region-count">0 of 5 locations discovered</small>
+            </div>
+            <i class="sub-arrow" data-icon="arrowUpRight"></i>
+          </button>
+        </div>
+      </section>
+      <footer class="statusbar">
+        <div><span class="status-cross">✛</span> FRONTIER BUILD <b>1.0.0</b></div>
+        <div class="status-mid">
+          <span class="pulse-bars"><i></i><i></i><i></i><i></i><i></i></span> WORLD FEED ACTIVE
+        </div>
+        <div><i data-icon="crosshair"></i><span id="coordinates">46° 18′ N · 11° 52′ E</span></div>
+      </footer>
+      <section id="hud" hidden aria-label="Player instruments">
+        <div class="hud-top">
+          <div class="hud-brand"><img src="assets/mark.svg" alt="" /> WILDSIGNAL</div>
+          <div id="compass"></div>
+          <button id="pause" class="icon-btn" aria-label="Pause expedition"><i data-icon="pause"></i></button>
+        </div>
+        <div id="crosshair"></div>
+        <div id="objective" hidden><span>◇</span><small></small></div>
+        <div id="interaction" hidden></div>
+        <div class="map-hud">
+          <canvas id="minimap" width="170" height="170" aria-label="Local terrain map"></canvas>
+          <div>
+            <label>FIELD POSITION</label><b id="local-name">Lumen Overlook</b><small id="local-time"></small>
+          </div>
+        </div>
+        <div class="hud-shortcuts">
+          <button data-panel="journal"><kbd>J</kbd> Journal</button
+          ><button data-panel="chat"><kbd>C</kbd> Wisp</button
+          ><button data-panel="guide"><kbd>H</kbd> Guide</button>
+        </div>
+      </section>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="panel-backdrop" hidden>
+        <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+          <div class="panel-top">
+            <div class="eyebrow">
+              <span class="short-line"></span> WILDSIGNAL <span class="dim">/</span> FIELD INTERFACE
+            </div>
+            <button id="close-panel" class="icon-btn" aria-label="Close panel"><i data-icon="x"></i></button>
+          </div>
+          <div id="panel-content"></div>
+        </section>
+      </div>
+      <div id="loading">
+        <img src="assets/mark.svg" alt="" />
+        <div class="eyebrow">WILDSIGNAL</div>
+        <p id="load-message">Surveying the frontier…</p>
+        <div class="load-line"></div>
+      </div>
+      <noscript>This expedition requires JavaScript and WebGL 2.</noscript>
+    </main>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
