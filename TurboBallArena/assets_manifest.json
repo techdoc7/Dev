@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "paddock",
+      "name": "Paddock showroom",
+      "url": "packs/paddock-7f94635b1780661d.pck",
+      "size": 527604,
+      "format": "pck",
+      "version": "7f94635b1780661d",
+      "sha256": "7f94635b1780661daacbc152403bf4f2b572fa122ed6ac6e942b884e12bf362a",
+      "required": true
+    },
+    {
+      "id": "arena",
+      "name": "Helix Stadium and match equipment",
+      "url": "packs/arena-70e0a18a12db95fa.pck",
+      "size": 3807000,
+      "format": "pck",
+      "version": "70e0a18a12db95fa",
+      "sha256": "70e0a18a12db95fab5b6f7a5673ef723dd42efad76e9aee20f9965f7249b079d",
+      "required": true
+    },
+    {
+      "id": "hoops",
+      "name": "Hoops baskets",
+      "url": "packs/hoops-4873aa97dc3ad73f.pck",
+      "size": 39268,
+      "format": "pck",
+      "version": "4873aa97dc3ad73f",
+      "sha256": "4873aa97dc3ad73f54f208b4ab4d8ecc7d24032c5e27e93c9457fb87cfc758ac",
+      "required": false
+    },
+    {
+      "id": "ice",
+      "name": "Snow Day rink and puck",
+      "url": "packs/ice-3afd39589cf07dfb.pck",
+      "size": 53788,
+      "format": "pck",
+      "version": "3afd39589cf07dfb",
+      "sha256": "3afd39589cf07dfbd9e691bbe0ed56c41267bf7abc8145479f50b2c9414a51ca",
+      "required": false
+    },
+    {
+      "id": "trim",
+      "name": "Garage attachments",
+      "url": "packs/trim-d0e24a286f35be0b.pck",
+      "size": 52492,
+      "format": "pck",
+      "version": "d0e24a286f35be0b",
+      "sha256": "d0e24a286f35be0be9eb82a40ac8b6ff702dde1ba3c97e40c206ee691b24b4ac",
+      "required": false
+    },
+    {
+      "id": "music",
+      "name": "Afterlight music",
+      "url": "packs/music-1e66d54577d3404b.pck",
+      "size": 643104,
+      "format": "pck",
+      "version": "1e66d54577d3404b",
+      "sha256": "1e66d54577d3404be62ccb352d1215c4b9586d32a0457089944caad0de8d1bd0",
+      "required": false
+    },
+    {
+      "id": "car-street_racer",
+      "name": "Street Racer",
+      "url": "packs/car-street_racer-cff95f0b2381ef46.pck",
+      "size": 502948,
+      "format": "pck",
+      "version": "cff95f0b2381ef46",
+      "sha256": "cff95f0b2381ef463562e4dc0d108ba12151a3213773f055b62e9f9d63ad2417",
+      "required": false
+    },
+    {
+      "id": "car-hyper_beast",
+      "name": "Hyper Beast",
+      "url": "packs/car-hyper_beast-160956b45fe66831.pck",
+      "size": 509948,
+      "format": "pck",
+      "version": "160956b45fe66831",
+      "sha256": "160956b45fe668313be519d283efd13c3731abf4e6e0ba389caa4b4d6cc7b7df",
+      "required": false
+    },
+    {
+      "id": "car-aero_phantom",
+      "name": "Aero Phantom",
+      "url": "packs/car-aero_phantom-cee4967f78e44626.pck",
+      "size": 505060,
+      "format": "pck",
+      "version": "cee4967f78e44626",
+      "sha256": "cee4967f78e44626dc23daaab6ec4bbd63b51224b1c22b5dca25fd681ac2a753",
+      "required": false
+    },
+    {
+      "id": "car-spark",
+      "name": "Spark",
+      "url": "packs/car-spark-a67bc3d74d9f99ee.pck",
+      "size": 363764,
+      "format": "pck",
+      "version": "a67bc3d74d9f99ee",
+      "sha256": "a67bc3d74d9f99ee5fdd80018eea2957d2c2286ef714f970e68f2a48128dcab8",
+      "required": false
+    },
+    {
+      "id": "car-pulse",
+      "name": "Pulse",
+      "url": "packs/car-pulse-608d426c725d315f.pck",
+      "size": 377012,
+      "format": "pck",
+      "version": "608d426c725d315f",
+      "sha256": "608d426c725d315f9c9203e142c986a54a0a2dea6d3b541523eba4a16436f1fa",
+      "required": false
+    },
+    {
+      "id": "car-nano_x",
+      "name": "Nano X",
+      "url": "packs/car-nano_x-879a3551a5f70b09.pck",
+      "size": 380468,
+      "format": "pck",
+      "version": "879a3551a5f70b09",
+      "sha256": "879a3551a5f70b09d1184de39b47ac731aa2d5468a6ec3a8458100d76a546c2f",
+      "required": false
+    },
+    {
+      "id": "car-volt",
+      "name": "Volt",
+      "url": "packs/car-volt-ace1240531509155.pck",
+      "size": 362772,
+      "format": "pck",
+      "version": "ace1240531509155",
+      "sha256": "ace12405315091557955309f087d645ae657f383a536e318face40e1ef9bfa09",
+      "required": false
+    },
+    {
+      "id": "car-striker",
+      "name": "Striker",
+      "url": "packs/car-striker-304343054e6f6925.pck",
+      "size": 379156,
+      "format": "pck",
+      "version": "304343054e6f6925",
+      "sha256": "304343054e6f69256451e5585fd8063e05dda76823dce0f35a670d00ace1762f",
+      "required": false
+    },
+    {
+      "id": "car-falcon_gt",
+      "name": "Falcon GT",
+      "url": "packs/car-falcon_gt-11f274295a50557f.pck",
+      "size": 361500,
+      "format": "pck",
+      "version": "11f274295a50557f",
+      "sha256": "11f274295a50557f01eb400843d40cb4d19b7c2980b10227246ca4067d0695cd",
+      "required": false
+    },
+    {
+      "id": "car-thunder",
+      "name": "Thunder",
+      "url": "packs/car-thunder-e034dd7aad24cb6c.pck",
+      "size": 366708,
+      "format": "pck",
+      "version": "e034dd7aad24cb6c",
+      "sha256": "e034dd7aad24cb6c4988795d2ca48762243b8dbfd51cd65456cc6937f63852c5",
+      "required": false
+    },
+    {
+      "id": "car-titan",
+      "name": "Titan",
+      "url": "packs/car-titan-75a51564846018da.pck",
+      "size": 393812,
+      "format": "pck",
+      "version": "75a51564846018da",
+      "sha256": "75a51564846018dab133a1c0310ae811d6fe5dac5e58467fd443d9014daf8c08",
+      "required": false
+    },
+    {
+      "id": "car-reaper",
+      "name": "Reaper",
+      "url": "packs/car-reaper-a6dae98f9fdc6101.pck",
+      "size": 377588,
+      "format": "pck",
+      "version": "a6dae98f9fdc6101",
+      "sha256": "a6dae98f9fdc610105f1dcb98453aac501c8da6f56388eb06a11bd630331e12c",
+      "required": false
+    },
+    {
+      "id": "car-apex",
+      "name": "Apex",
+      "url": "packs/car-apex-007db2474847d3e8.pck",
+      "size": 375316,
+      "format": "pck",
+      "version": "007db2474847d3e8",
+      "sha256": "007db2474847d3e846ce2a4258c36475ca7782e195cdb359c7d510f037459572",
+      "required": false
+    },
+    {
+      "id": "car-velocity",
+      "name": "Velocity",
+      "url": "packs/car-velocity-4f1b67d54c9e68cd.pck",
+      "size": 379868,
+      "format": "pck",
+      "version": "4f1b67d54c9e68cd",
+      "sha256": "4f1b67d54c9e68cdc808227c087eb75f99f06675e539f41bdfee67fa00e6d50e",
+      "required": false
+    },
+    {
+      "id": "car-inferno",
+      "name": "Inferno",
+      "url": "packs/car-inferno-6f21f1306f38f2c5.pck",
+      "size": 381556,
+      "format": "pck",
+      "version": "6f21f1306f38f2c5",
+      "sha256": "6f21f1306f38f2c54a2191a8872fd1c6b0b97058c5328517835a01384b4e57f8",
+      "required": false
+    },
+    {
+      "id": "car-nexus",
+      "name": "Nexus",
+      "url": "packs/car-nexus-5a3cf51540f52eb9.pck",
+      "size": 361364,
+      "format": "pck",
+      "version": "5a3cf51540f52eb9",
+      "sha256": "5a3cf51540f52eb9596bb97a866ca4474e9ef766836ca3b14edd73777ecf9fca",
+      "required": false
+    },
+    {
+      "id": "car-quantum",
+      "name": "Quantum",
+      "url": "packs/car-quantum-c423768abe7a0d86.pck",
+      "size": 404788,
+      "format": "pck",
+      "version": "c423768abe7a0d86",
+      "sha256": "c423768abe7a0d86ac129d5ed0e0509510ffe5c8f96e6a0fd373d43470271cc3",
+      "required": false
+    },
+    {
+      "id": "car-aero_x",
+      "name": "Aero-X",
+      "url": "packs/car-aero_x-98c3046d1982a57a.pck",
+      "size": 394228,
+      "format": "pck",
+      "version": "98c3046d1982a57a",
+      "sha256": "98c3046d1982a57a50663fd04b1c25175082cb1cbc0cad7c1abd6177415224d3",
+      "required": false
+    },
+    {
+      "id": "car-ravager",
+      "name": "Ravager",
+      "url": "packs/car-ravager-3bea5e68f3a83cc9.pck",
+      "size": 545908,
+      "format": "pck",
+      "version": "3bea5e68f3a83cc9",
+      "sha256": "3bea5e68f3a83cc9afc5cf14e74332b90f8105b29c8ee6fd9db88e3e07058532",
+      "required": false
+    },
+    {
+      "id": "car-dune_rider",
+      "name": "Dune Rider",
+      "url": "packs/car-dune_rider-db1e89d6262c29a7.pck",
+      "size": 549148,
+      "format": "pck",
+      "version": "db1e89d6262c29a7",
+      "sha256": "db1e89d6262c29a7fcc298c19bf31fc2178ee532f268a837ae0af157f61d578d",
+      "required": false
+    },
+    {
+      "id": "car-monster_x",
+      "name": "Monster X",
+      "url": "packs/car-monster_x-95b812f2b4d67bdb.pck",
+      "size": 549724,
+      "format": "pck",
+      "version": "95b812f2b4d67bdb",
+      "sha256": "95b812f2b4d67bdb387e038a0cc656d78e00f80ebd862f4d1029f367f796a937",
+      "required": false
+    }
+  ]
+}

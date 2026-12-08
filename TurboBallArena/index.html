@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Turbo Ball Arena</title>
+  <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #07111e; color: #eff7ff; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+    [hidden] { display: none !important; }
+    canvas { display: block; outline: none; touch-action: none; }
+    #startup { position: fixed; inset: 0; display: grid; place-items: center; padding: 1.25rem;
+      background: radial-gradient(ellipse at 77% 16%, #194564 0, transparent 46%), linear-gradient(145deg, #11263c, #050a13 68%); }
+    .frame { position: relative; width: min(44rem, 100%); padding: clamp(1.2rem, 4vw, 3rem);
+      border: 1px solid #335871; border-top: 3px solid #6de4ff; background: #081523ed;
+      box-shadow: 0 1.25rem 5rem #01060bd9; }
+    .identity, .metrics { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .identity { justify-content: flex-start; color: #8feaff; font-size: .78rem; font-weight: 700; letter-spacing: .17em; }
+    .identity img { width: 2.45rem; height: 2.45rem; }
+    h1 { margin: .75rem 0 .45rem; font-size: clamp(2.25rem, 6vw, 4.2rem); line-height: 1; letter-spacing: -.045em; }
+    h1 span { color: #6de4ff; }
+    p { margin: .75rem 0; }
+    #status { color: #c3d4e2; }
+    .metrics { margin-top: 1.3rem; color: #c3d4e2; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    #percent { color: #fcb887; font-weight: 700; }
+    progress { display: block; width: 100%; height: .65rem; margin: .55rem 0; border: 0; accent-color: #6de4ff; }
+    .note { margin-top: 1.5rem; color: #9aafc1; font-size: .86rem; }
+    button { margin-top: 1rem; padding: .6rem 1rem; border: 1px solid #5acca6; border-radius: .2rem;
+      background: #6de4ff; color: #05121e; font: inherit; font-weight: 750; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" aria-label="Turbo Ball Arena game" tabindex="0">This browser needs canvas and WebGL 2.</canvas>
+  <section id="startup" data-state="loading" aria-labelledby="game-title">
+    <div class="frame">
+      <div class="identity"><img src="index.icon.png" alt=""> HELIX CIRCUIT / WEB EDITION</div>
+      <h1 id="game-title">TURBO BALL <span>ARENA</span></h1>
+      <p id="status" role="status">Connecting to the game runtime…</p>
+      <div class="metrics"><span id="bytes">Runtime and bootstrap data</span><span id="percent"></span></div>
+      <progress id="progress" aria-label="Runtime and bootstrap download"></progress>
+      <p class="note">Turbo Ball Challenge opens when the engine is running.</p>
+      <button id="retry" type="button" hidden>Retry startup</button>
+      <noscript>Enable JavaScript to play Turbo Ball Arena.</noscript>
+    </div>
+  </section>
+  <script src="index.js"></script>
+  <script src="asset_transfer.js"></script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('canvas');
+      const startup = document.getElementById('startup');
+      const status = document.getElementById('status');
+      const bytes = document.getElementById('bytes');
+      const percent = document.getElementById('percent');
+      const progress = document.getElementById('progress');
+      const retry = document.getElementById('retry');
+      const startedAt = performance.now();
+      const qa = new URLSearchParams(location.search).get('qa') === '1';
+      const web = window.TBAWeb = {
+        runtimeReady: false, received: 0, total: 0, startedAt, qa, snapshot: {}, first: {},
+        record(section, data) {
+          if (!qa) return;
+          this.snapshot[section] = JSON.parse(data);
+          const key = this.snapshot[section].state ? `${section}-${this.snapshot[section].state}` : section;
+          this.first[key] ??= performance.now() - startedAt;
+        },
+        fullscreenAvailable: !!(document.fullscreenEnabled && canvas.requestFullscreen),
+        toggleFullscreen() {
+          const change = document.fullscreenElement ? document.exitFullscreen() : canvas.requestFullscreen();
+          change.catch(() => canvas.focus());
+        },
+        watchFocus(callback) {
+          let previous;
+          const update = () => {
+            const focused = !document.hidden && document.hasFocus();
+            if (focused !== previous) callback(focused);
+            previous = focused;
+          };
+          window.addEventListener('blur', update);
+          window.addEventListener('focus', update);
+          document.addEventListener('visibilitychange', update);
+          update();
+        },
+      };
+      const mib = value => `${(value / 1048576).toFixed(1)} MiB`;
+
+      function fail(message, retryable = true) {
+        startup.hidden = false;
+        startup.dataset.state = 'error';
+        status.textContent = message;
+        progress.hidden = true;
+        percent.hidden = true;
+        bytes.hidden = true;
+        retry.hidden = !retryable;
+      }
+
+      retry.addEventListener('click', () => location.reload());
+      const scrollKeys = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+      window.addEventListener('keydown', event => {
+        if (document.activeElement === canvas && scrollKeys.has(event.code)) event.preventDefault();
+      });
+
+      if (location.protocol === 'file:') {
+        fail('Serve these game files over HTTPS or localhost to play.', false);
+        return;
+      }
+      if (!window.Engine) {
+        fail('The game runtime script could not be loaded.');
+        return;
+      }
+      const missing = Engine.getMissingFeatures({ threads: false });
+      if (missing.length) {
+        fail(`This browser cannot start the game: ${missing.join(', ')}.`, false);
+        return;
+      }
+
+      const engine = web.engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":698332,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      status.textContent = 'Downloading the runtime and starter data…';
+      engine.startGame({
+        canvas,
+        onProgress(current, total) {
+          web.received = current;
+          web.total = total;
+          if (total > 0) {
+            progress.max = total;
+            progress.value = current;
+            percent.textContent = `${Math.min(100, Math.floor(current * 100 / total))}%`;
+            bytes.textContent = `${mib(current)} / ${mib(total)} received`;
+            if (current >= total) status.textContent = 'Starting WebAssembly and the game renderer…';
+          } else {
+            progress.removeAttribute('value');
+            percent.textContent = '';
+            bytes.textContent = current > 0 ? `${mib(current)} received` : 'Runtime size unavailable';
+          }
+        },
+        onExit(code) { fail(`The game stopped (code ${code}). Reload to play again.`); },
+      }).then(() => {
+        web.runtimeReady = true;
+        web.runtimeMs = performance.now() - startedAt;
+        startup.dataset.state = 'running';
+        startup.hidden = true;
+      }).catch(error => fail(`Startup failed: ${error.message || error}`));
+    })();
+  </script>
+</body>
+</html>
+
