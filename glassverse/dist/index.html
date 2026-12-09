@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#102120" />
+    <meta
+      name="description"
+      content="Explore GLASSVERSE, a continuous three-dimensional world of glass cities, crystal forests and luminous shores."
+    />
+    <title>Glassverse — World Explorer</title>
+    <link rel="icon" type="image/svg+xml" href="/prism.svg" />
+    <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/fonts/instrument-serif.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="module" crossorigin src="/assets/index-BaJYxWV9.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/motion-BvSoWoVY.js">
+    <link rel="modulepreload" crossorigin href="/assets/three-CFWV9nnA.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BqLPfjMi.css">
+  </head>
+  <body class="booting">
+    <main id="universe" aria-label="GLASSVERSE open world">
+      <canvas
+        id="world"
+        tabindex="0"
+        aria-label="Interactive 3D world. Click to look around; use WASD to walk."
+      ></canvas>
+      <div class="world-shade" aria-hidden="true"></div>
+      <div class="water-tint" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 42 51" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+              <path d="M21 1.8 38.8 13 35 34.5 21 49.1 5.8 34.2 2.5 13z" />
+              <path
+                d="m21 1.8-9.2 16.4 9.2 30.9 9.4-30.9zM2.5 13l9.3 5.2L21 12l9.4 6.2 8.4-5.2M5.8 34.2l6-16M35 34.5l-4.6-16.3M21 12v37.1"
+              />
+            </g>
+          </svg>
+          <div>
+            <div class="wordmark">GLASSVERSE</div>
+            <div class="brand-sub">WORLD EXPLORER</div>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="World views">
+          <button class="nav-item selected" id="nav-explore" data-panel="explore" aria-current="page">
+            <i data-icon="explore"></i><span>Explore</span></button
+          ><button class="nav-item" data-panel="atlas">
+            <i data-icon="map"></i><span>World Atlas</span></button
+          ><button class="nav-item" data-panel="journal">
+            <i data-icon="book"></i><span>Journal</span><b id="journal-count">00</b>
+          </button>
+        </nav>
+        <div class="top-tools">
+          <button
+            class="icon-button"
+            id="hide-hud"
+            aria-label="Hide HUD"
+            aria-keyshortcuts="H"
+            title="Hide HUD (H)"
+          >
+            <i data-icon="eye"></i></button
+          ><button class="icon-button" id="sound" aria-label="Enable sound" title="Enable sound">
+            <i data-icon="mute"></i></button
+          ><button class="icon-button" id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">
+            <i data-icon="expand"></i></button
+          ><button
+            class="icon-button"
+            data-panel="settings"
+            aria-label="World settings"
+            title="Settings"
+          >
+            <i data-icon="settings"></i>
+          </button>
+        </div>
+      </header>
+      <button id="reveal-hud" hidden aria-label="Show HUD" aria-keyshortcuts="H" title="Show HUD (H)">
+        <i data-icon="eye"></i>Show HUD<kbd>H</kbd>
+      </button>
+      <div class="world-status hud">
+        <span class="status-light"></span><span id="world-connection">LINKING</span
+        ><span class="small-rule"></span><span>GV–01</span>
+      </div>
+      <div class="compass hud" aria-label="Compass">
+        <div id="bearings"></div>
+        <div class="heading-notch"></div>
+      </div>
+      <div id="landmark-wrap" class="landmark-wrap hud" hidden>
+        <span class="marker-diamond"></span><span class="marker-leader"></span
+        ><button id="landmark-tag" title="Mark a route to this landmark">
+          <small id="tag-meta">LANDMARK</small><span id="tag-name">The Infinite Tower</span>
+        </button>
+      </div>
+      <div id="waypoint-bar" class="hud" hidden>
+        <i data-icon="route"></i><span></span
+        ><button title="Clear waypoint" aria-label="Clear waypoint"><i data-icon="x"></i></button>
+      </div>
+      <div class="reticle hud" aria-hidden="true"><b></b></div>
+      <section class="region-hud hud" aria-label="Current location">
+        <div class="eyebrow region-kicker">
+          <span class="section-dash"></span> CURRENT REGION <span class="kicker-slash">/</span>
+          <span id="region-number">01</span>
+        </div>
+        <h1 id="region-name">Glass City</h1>
+        <p id="region-description">
+          A city of impossible spires and quiet reflections. Every skyline holds a different light.
+        </p>
+        <div class="region-readout">
+          <span><i data-icon="coords"></i><b id="coordinates">X −1 &nbsp; · &nbsp; Z 108</b></span
+          ><em></em
+          ><button data-panel="settings" title="Change the environment">
+            <i data-icon="sun"></i><b id="sky-name">Daylight</b>
+          </button>
+        </div>
+      </section>
+      <div class="play-prompt hud">
+        <button id="engage">
+          <i data-icon="mouse"></i><span>Click to explore</span><i data-icon="right"></i></button
+        ><button id="interact" hidden><kbd>E</kbd><span></span></button>
+      </div>
+      <aside class="guide-card hud" aria-label="GLASS companion">
+        <div class="guide-head">
+          <div class="avatar-tile" data-avatar></div>
+          <div>
+            <span class="guide-status"><b></b> COMPANION ONLINE</span><strong>GLASS</strong>
+          </div>
+          <span class="waveform" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+        </div>
+        <p id="guide-line">The Infinite Tower is just ahead. Shall we take a closer look?</p>
+        <button class="guide-open" data-panel="chat">
+          <i data-icon="chat"></i><span>Talk to GLASS</span><kbd>G</kbd><i data-icon="up-right"></i>
+        </button>
+      </aside>
+      <footer class="field-bar hud">
+        <div class="controls-guide">
+          <span class="wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span
+          ><span>Move</span><em></em><i data-icon="mouse"></i><span>Look</span><em></em><kbd>E</kbd
+          ><span>Interact</span>
+        </div>
+        <button class="footer-discoveries" data-panel="journal">
+          <i data-icon="prism"></i><span id="discovery-meter">00 / 24</span>
+          <span>DISCOVERIES</span></button
+        ><button id="camera-mode" title="Switch camera (C)">
+          <i data-icon="focus"></i><span>First person</span><kbd>C</kbd>
+        </button>
+      </footer>
+      <div class="touch-hud hud">
+        <div id="joystick" aria-label="Move joystick"><b></b></div>
+        <button id="touch-jump" aria-label="Jump or swim up"><i data-icon="up"></i></button
+        ><button id="touch-use" aria-label="Examine nearby specimen"><i data-icon="hand"></i></button>
+      </div>
+      <div id="toast" role="status" hidden></div>
+      <div id="panel-layer" hidden>
+        <div id="panel-scrim"></div>
+        <section
+          id="panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="panel-title"
+          tabindex="-1"
+        ></section>
+      </div>
+      <section id="loading" role="status" aria-live="polite">
+        <div class="load-inner">
+          <span class="eyebrow"
+            ><span class="status-light"></span> GLASSVERSE &nbsp; / &nbsp; WORLD INITIALIZATION</span
+          >
+          <h2>Gathering light</h2>
+          <div class="load-track"><b></b></div>
+          <div class="load-caption">
+            <span id="load-message">Opening the world</span><span id="load-number">01%</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
