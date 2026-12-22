@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trace AR</title>
+<style>
+:root{--bar:#fff;--ink:#14213d;--soft:#eaf0fb;--blue:#2457e6;--on:#fff;--paper:#fbfcff;--grid:#dbe5f7;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bar:#121a2e;--ink:#edf1ff;--soft:#202b47;--blue:#8aa8ff;--on:#0b1430;--paper:#19233b;--grid:#293655}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:var(--bar);color:var(--ink)}
+body{display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden;touch-action:none;min-height:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--paper)}
+video,#art{position:absolute}
+video{inset:0;width:100%;height:100%;object-fit:cover}
+video:not(.on){display:none}
+#art{left:50%;top:50%;pointer-events:none}
+#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,88%);padding:20px;border-radius:20px;background:var(--bar);box-shadow:0 8px 30px #0b143033;font-size:15px;line-height:1.5;text-align:center}
+#msg b{display:block;font-size:22px;margin-bottom:6px}
+#panel{padding:14px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:12px;border-radius:22px 22px 0 0;background:var(--bar);box-shadow:0 -4px 20px #0b143026;width:100%;max-width:560px;margin:auto}
+#sliders{display:grid;gap:4px}
+label.s{display:grid;grid-template-columns:82px 1fr;align-items:center;font-size:14px;font-weight:500}
+input[type=range]{width:100%;height:30px;accent-color:var(--blue)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+button,.btn{min-height:44px;padding:8px 4px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font:600 13px system-ui;cursor:pointer;display:grid;place-items:center;text-align:center}
+.main button,.btn{font-size:15px;min-height:52px}
+.btn,#start,button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+:focus-visible,.btn:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.hide #sliders{display:none}
+#hud{position:absolute;inset:0;pointer-events:none;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#hud div{color:#fff}
+#guide,#stats span{background:#0b1430d9;border-radius:10px}
+#guide{padding:10px 12px}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px;padding:0;list-style:none}
+#steps li{border-top:3px solid #ffffff40;padding-top:4px;opacity:.65}
+#steps li.done{border-color:#6ee7a8;opacity:.85}
+#steps li.now{border-color:#8aa8ff;opacity:1}
+#tip{font-size:14px;font-weight:500;line-height:1.4}
+#stats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+#stats span{padding:6px 10px}
+#msg{z-index:1}
+.app{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;font-size:15px;font-weight:700;border-bottom:1px solid var(--grid)}
+.app small{font-size:11px;font-weight:500;opacity:.65}
+#hud{padding-top:10px}
+#panel{padding-top:10px;gap:8px;border-radius:14px 14px 0 0}
+#sliders{gap:0}
+label.s{font-size:12px;grid-template-columns:70px 1fr}
+input[type=range]{height:26px}
+.row{gap:6px}
+button,.btn,.main button,.main .btn{min-height:34px;padding:5px 4px;border:1px solid var(--grid);border-radius:8px;font-size:12px;background:transparent;color:var(--ink)}
+.main .btn,.main #start,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+#msg{border-radius:12px;font-size:13px}
+#msg b{font-size:17px}
+:root,:root:root{--bar:#eadfc4;--ink:#2b2118;--soft:#d9caa5;--blue:#c4471c;--on:#fff8e7;--paper:#fbf3dc;--grid:#d6c393}
+@media (prefers-color-scheme:dark){:root:root{--bar:#2a2119;--ink:#f6e7c1;--soft:#43352a;--blue:#ffb000;--on:#241a10;--paper:#3a2f23;--grid:#57472f}}
+body,button,.btn,.main button,.main .btn{font-family:"Courier New",Courier,monospace;text-transform:uppercase;font-weight:700}
+.app{background:repeating-linear-gradient(var(--bar) 0 3px,var(--soft) 3px 5px);border-bottom:3px solid var(--ink);letter-spacing:2px}
+#panel{border-radius:0;border-top:3px solid var(--ink);box-shadow:none}
+button,.btn,.main button,.main .btn{border:2px solid var(--ink);border-radius:3px;box-shadow:3px 3px 0 var(--ink);font-size:11px}
+button:active,.btn:active{transform:translate(3px,3px);box-shadow:none}
+.row{padding:0 3px 3px 0}
+#msg{border:3px solid var(--ink);border-radius:4px;box-shadow:6px 6px 0 var(--ink);text-transform:none}
+#guide,#stats span{background:#1c160fe6;border:2px solid #ffb000;border-radius:3px}
+#hud #guide div,#hud #stats span,#steps{color:#ffcf5c}
+#tip{text-transform:none}
+#steps{font-size:11px}
+#steps li.now{border-color:#ffb000}
+#panel{position:relative}
+#gl{position:absolute;left:0;top:0;pointer-events:none}
+#sliders,.row{position:relative;z-index:1}
+body.three #panel button,body.three #panel .btn{background:transparent;border-color:transparent;box-shadow:none;transform:none}
+body.three #panel button:active,body.three #panel .btn:active{transform:translateY(3px)}
+body.three .row{gap:8px;padding-bottom:6px}
+body.three input[type=range]{opacity:0}
+label.s:focus-within{outline:2px solid var(--blue)}
+.app span{display:flex;gap:8px}
+#showui{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;opacity:.6}
+body.clean .app,body.clean #panel,body.clean #hud,body.clean #msg{display:none}
+body:not(.clean) #showui{display:none}
+#gl{top:-3px}
+#panel{background:linear-gradient(#ffffff30,#00000018),var(--bar)}
+#sliders{padding:6px 10px;border-radius:8px;background:#00000010;box-shadow:inset 0 2px 5px #0000004d}
+#finder{flex:1;margin:4px;--c:linear-gradient(#ffb000,#ffb000);background:var(--c) 0 0/22px 3px,var(--c) 0 0/3px 22px,var(--c) 100% 0/22px 3px,var(--c) 100% 0/3px 22px,var(--c) 0 100%/22px 3px,var(--c) 0 100%/3px 22px,var(--c) 100% 100%/22px 3px,var(--c) 100% 100%/3px 22px;background-repeat:no-repeat}
+video{filter:contrast(1.12)}
+#tools{position:fixed;top:calc(58px + env(safe-area-inset-top));right:8px;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(300px,92vw);padding:10px;background:var(--bar);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+body.clean #tools{display:none}
+</style>
+</head>
+<body>
+<header class="app">Trace AR<span><button id="toolsb">Tools</button><button id="hideui">Hide UI</button></span></header>
+<div id="tools" hidden>
+  <button id="torch" aria-pressed="false">Light</button>
+  <button id="ink">Ink: black</button>
+  <button id="flip" aria-pressed="false">Mirror</button>
+  <button id="rot">Rotate 90°</button>
+  <button id="reset">Reset view</button>
+  <button id="save">Save PNG</button>
+  <button id="snd" aria-pressed="true">Sound on</button>
+</div>
+<button id="showui">Show UI</button>
+<div id="stage">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="art"></canvas>
+  <div id="hud">
+    <div id="guide"><ol id="steps"><li>1. Picture</li><li>2. Camera</li><li>3. Align</li><li>4. Trace</li></ol><div id="tip" aria-live="polite"></div></div>
+    <div id="finder"></div>
+    <div id="stats"><span id="sCam"></span><span id="sLock"></span><span id="sZoom"></span><span id="sOp"></span></div>
+  </div>
+  <div id="msg"><b>Trace any picture</b>Choose a picture, start the camera, then hold your phone steady above your paper.</div>
+</div>
+<div id="panel">
+  <div id="sliders">
+    <label class="s">Opacity<input id="op" type="range" min="10" max="100" value="90"></label>
+    <label class="s">Detail<input id="det" type="range" min="0" max="100" value="60"></label>
+    <label class="s">Thickness<input id="th" type="range" min="0" max="3" value="1"></label>
+    <label class="s">Shading<input id="shd" type="range" min="0" max="100" value="0"></label>
+  </div>
+  <div class="row main">
+    <label class="btn">Picture<input id="file" type="file" accept="image/*" class="sr"></label>
+    <button id="start">Camera</button>
+    <button id="grid">Grid: off</button>
+    <button id="lock" aria-pressed="false">Lock</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const art=$('art'),ctx=art.getContext('2d'),stage=$('stage'),msg=$('msg');
+let gray=null,W=0,H=0,x=0,y=0,scale=1,fit=1,angle=0,mirror=1,locked=false,track=null,wake=null;
+const say=t=>{msg.textContent=t;msg.hidden=!t};
+
+function place(){
+  art.style.opacity=$('op').value/100;
+  art.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${angle}deg) scale(${fit*scale*mirror},${fit*scale})`;
+}
+
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const k=Math.min(1,900/Math.max(img.width,img.height));
+    W=art.width=Math.max(3,Math.round(img.width*k));H=art.height=Math.max(3,Math.round(img.height*k));
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0,W,H);
+    const d=ctx.getImageData(0,0,W,H).data,g=new Float32Array(W*H);
+    for(let i=0;i<W*H;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+    gray=norm(g);cache=null;
+    fit=Math.min(stage.clientWidth/W,stage.clientHeight/H)*.9;
+    x=y=angle=0;scale=1;
+    sketch();place();say('');URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>say('That file could not be opened. Try a JPG or PNG.');
+  img.src=url;
+};
+
+const ink=[[0,0,0],[205,20,20],[20,70,220],[255,255,255]];let cache=null,inkI=0,gridI=0;
+function norm(g){
+  const h=new Uint32Array(256),n=g.length;for(const v of g)h[v|0]++;
+  let lo=0,hi=255,a=0;
+  while(lo<255&&(a+=h[lo])<n*.02)lo++;a=0;while(hi>0&&(a+=h[hi])<n*.02)hi--;
+  const k=255/Math.max(1,hi-lo);return g.map(v=>Math.min(255,Math.max(0,(v-lo)*k)));
+}
+function blur(src,sg){
+  const r=Math.ceil(sg*3),k=[];let t=0;
+  for(let i=-r;i<=r;i++){const v=Math.exp(-i*i/(2*sg*sg));k.push(v);t+=v}
+  const tmp=new Float32Array(W*H),out=new Float32Array(W*H),cl=(v,m)=>v<0?0:v>m?m:v;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let a=0;for(let i=-r;i<=r;i++)a+=src[y*W+cl(x+i,W-1)]*k[i+r];tmp[y*W+x]=a/t}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let a=0;for(let i=-r;i<=r;i++)a+=tmp[cl(y+i,H-1)*W+x]*k[i+r];out[y*W+x]=a/t}
+  return out;
+}
+function sketch(){
+  if(!gray)return;
+  if(!cache){const q=Math.max(1,Math.max(W,H)/650);cache=[blur(gray,q),blur(gray,q*1.7)]}
+  const [a,b]=cache,T=16-$('det').value*.15,shade=$('shd').value*1.6,r=+$('th').value,N=W*H,m=new Uint8Array(N),c=ink[inkI];
+  for(let i=0;i<N;i++)m[i]=a[i]<shade?255:Math.min(255,Math.max(0,(b[i]-a[i]-T)*30));
+  if(r){
+    const t=new Uint8Array(N);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=0;for(let i=-r;i<=r;i++){const u=x+i;if(u>=0&&u<W&&m[y*W+u]>v)v=m[y*W+u]}t[y*W+x]=v}
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=0;for(let i=-r;i<=r;i++){const u=y+i;if(u>=0&&u<H&&t[u*W+x]>v)v=t[u*W+x]}m[y*W+x]=v}
+  }
+  const out=ctx.createImageData(W,H);
+  for(let i=0;i<N;i++){const o=i*4;out.data[o]=c[0];out.data[o+1]=c[1];out.data[o+2]=c[2];out.data[o+3]=m[i]}
+  ctx.putImageData(out,0,0);
+  if(gridI){
+    const cell=Math.max(W,H)/[0,3,4,6][gridI];
+    ctx.strokeStyle='rgba(0,150,230,.85)';ctx.lineWidth=Math.max(1,W/450);ctx.beginPath();
+    for(let x=0;x<=W+1;x+=cell){ctx.moveTo(x,0);ctx.lineTo(x,H)}
+    for(let y=0;y<=H+1;y+=cell){ctx.moveTo(0,y);ctx.lineTo(W,y)}
+    ctx.stroke();
+  }
+}
+
+for(const id of ['det','th','shd'])$(id).oninput=sketch;
+$('op').oninput=place;
+
+
+async function keepAwake(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&track)keepAwake()});
+
+$('start').onclick=async()=>{
+  if(track){track.stop();track=null;$('cam').srcObject=null;$('cam').classList.remove('on');$('start').textContent='Camera';$('torch').setAttribute('aria-pressed','false');return}
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}});
+    $('cam').srcObject=s;$('cam').classList.add('on');track=s.getVideoTracks()[0];
+    $('start').textContent='Stop';say('');keepAwake();
+  }catch(e){
+    say('Camera blocked. It does not work in the chat preview: put this file on an https link, open it in Chrome or Safari, and allow the camera.');
+  }
+};
+$('torch').onclick=async e=>{
+  const b=e.target,on=b.getAttribute('aria-pressed')!=='true';
+  try{
+    if(!track.getCapabilities().torch)throw 0;
+    await track.applyConstraints({advanced:[{torch:on}]});
+    b.setAttribute('aria-pressed',on);
+  }catch(err){say(track?'This browser cannot control the flashlight.':'Start the camera first.');setTimeout(say,2500,'')}
+};
+$('lock').onclick=e=>{locked=!locked;e.target.setAttribute('aria-pressed',locked);e.target.textContent=locked?'Locked':'Lock'};
+$('flip').onclick=e=>{if(locked)return;mirror*=-1;e.target.setAttribute('aria-pressed',mirror<0);place()};
+$('rot').onclick=()=>{if(locked)return;angle=(angle+90)%360;place()};
+
+$('save').onclick=()=>{
+  if(!gray)return say('Choose a picture first.');
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const t=c.getContext('2d');t.fillStyle='#fff';t.fillRect(0,0,W,H);t.drawImage(art,0,0);
+  const a=document.createElement('a');a.download='sketch.png';a.href=c.toDataURL();a.click();
+};
+
+// one finger moves; two fingers zoom and twist
+const pts=new Map();
+let tap=0,down=0,moved=0;
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){down=Date.now();moved=0}$('tools').hidden=true};
+stage.onpointerup=e=>{
+  if(pts.size===1&&Date.now()-down<250&&moved<12){
+    if(Date.now()-tap<350){art.style.visibility=art.style.visibility==='hidden'?'':'hidden';tap=0}else tap=Date.now();
+  }
+  pts.delete(e.pointerId);
+};
+stage.onpointercancel=e=>pts.delete(e.pointerId);
+$('toolsb').onclick=()=>{$('tools').hidden=!$('tools').hidden};
+$('grid').onclick=e=>{gridI=(gridI+1)%4;e.target.textContent='Grid: '+['off','3×3','4×4','6×6'][gridI];e.target.setAttribute('aria-pressed',gridI>0);sketch()};
+$('ink').onclick=e=>{inkI=(inkI+1)%4;e.target.textContent='Ink: '+['black','red','blue','white'][inkI];sketch()};
+$('reset').onclick=()=>{if(locked)return;x=y=angle=0;scale=1;mirror=1;$('flip').setAttribute('aria-pressed','false');place()};
+stage.onpointermove=e=>{
+  const old=pts.get(e.pointerId);if(!old)return;
+  moved+=Math.abs(e.clientX-old[0])+Math.abs(e.clientY-old[1]);
+  const before=[...pts.values()];
+  pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(locked)return;
+  const now=[...pts.values()];
+  if(now.length===1){x+=e.clientX-old[0];y+=e.clientY-old[1]}
+  else{
+    const dx=p=>p[1][0]-p[0][0],dy=p=>p[1][1]-p[0][1];
+    scale*=Math.hypot(dx(now),dy(now))/(Math.hypot(dx(before),dy(before))||1);
+    angle+=(Math.atan2(dy(now),dx(now))-Math.atan2(dy(before),dx(before)))*180/Math.PI;
+    x+=(now[0][0]+now[1][0]-before[0][0]-before[1][0])/2;
+    y+=(now[0][1]+now[1][1]-before[0][1]-before[1][1])/2;
+    
+  }
+  place();
+};
+
+const tips=['Choose a picture with clear outlines and a plain background.','Start the camera and allow access when your browser asks.','Support the phone above your paper. Drag to move, pinch and twist to fit, then tap Lock.','Trace the outlines first, then details. Double-tap the screen to hide the sketch and check your drawing.'];
+function hud(){
+  const step=!gray?0:!track?1:!locked?2:3;
+  [...$('steps').children].forEach((li,i)=>{li.className=i<step?'done':i===step?'now':'';li.toggleAttribute('aria-current',i===step)});
+  if($('tip').textContent!==tips[step])$('tip').textContent=tips[step];
+  $('sCam').textContent=track?'Camera on':'Camera off';
+  $('sLock').textContent=locked?'Position locked':'Position free';
+  $('sZoom').textContent='Size '+Math.round(scale*100)+'%';
+  $('sOp').textContent='Opacity '+$('op').value+'%';
+}
+setInterval(hud,200);hud();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+  if(!window.THREE)return;
+  let gl;try{gl=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  const panel=document.getElementById('panel'),cv=gl.domElement;cv.id='gl';panel.prepend(cv);
+  gl.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(0,1,0,-1,1,1000);cam.position.z=500;
+  const sun=new THREE.DirectionalLight(0xfff4e0,.6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=4;
+  gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;scene.add(sun.target);
+  const rim=new THREE.DirectionalLight(0x8fb8ff,.25);rim.position.set(.8,-.4,.45);
+  const glow=new THREE.PointLight(0xffd9a0,0,260);scene.add(rim,glow);
+  panel.addEventListener('pointermove',e=>{const r=panel.getBoundingClientRect();glow.position.set(e.clientX-r.left,-(e.clientY-r.top),60);glow.intensity=.3});
+  panel.addEventListener('pointerdown',e=>{const r=panel.getBoundingClientRect();glow.position.set(e.clientX-r.left,-(e.clientY-r.top),60);glow.intensity=.5});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.35}));floor.position.z=-22;floor.receiveShadow=true;scene.add(floor);
+  scene.add(new THREE.HemisphereLight(0xfff6e5,0x4a3426,.2),sun);
+  gl.outputEncoding=THREE.sRGBEncoding;sun.shadow.normalBias=.8;
+  try{
+    const e=document.createElement('canvas');e.width=256;e.height=128;
+    const x=e.getContext('2d'),g=x.createLinearGradient(0,0,0,128);
+    g.addColorStop(0,'#fff');g.addColorStop(.5,'#9a8f80');g.addColorStop(1,'#1c1410');
+    x.fillStyle=g;x.fillRect(0,0,256,128);
+    x.fillStyle='#fff';x.fillRect(110,30,34,44);x.fillRect(0,34,18,36);x.fillRect(238,34,18,36);
+    const t=new THREE.CanvasTexture(e);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;
+    scene.environment=new THREE.PMREMGenerator(gl).fromEquirectangular(t).texture;
+  }catch(err){}
+  const rounded={};
+  function keyShape(w,h){
+    const id=w+'x'+h;if(rounded[id])return rounded[id];
+    const b=3,r=Math.min(8,h/3),x=w/2-b,y=h/2-b,p=new THREE.Shape();
+    p.moveTo(r-x,-y);p.lineTo(x-r,-y);p.quadraticCurveTo(x,-y,x,r-y);p.lineTo(x,y-r);p.quadraticCurveTo(x,y,x-r,y);
+    p.lineTo(r-x,y);p.quadraticCurveTo(-x,y,-x,y-r);p.lineTo(-x,r-y);p.quadraticCurveTo(-x,-y,r-x,-y);
+    const g=new THREE.ExtrudeGeometry(p,{depth:10,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:8});
+    g.translate(0,0,-5);return rounded[id]=g;
+  }
+  const rod=new THREE.CylinderGeometry(.5,.5,1,24).rotateZ(Math.PI/2);
+  const box=new THREE.BoxGeometry(1,1,1),ball=new THREE.SphereGeometry(1,24,16);
+  const make=g=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({roughness:.35,metalness:.15,envMapIntensity:.5}));m.castShadow=m.receiveShadow=true;scene.add(m);return m};
+  const down=new Set();
+  const keys=[...panel.querySelectorAll('button,.btn')].map(el=>{
+    el.addEventListener('pointerdown',()=>down.add(el));
+    return {el,m:make(box)};
+  });
+  addEventListener('pointerup',()=>down.clear());addEventListener('pointercancel',()=>down.clear());
+  const sliders=[...panel.querySelectorAll('input[type=range]')].map(el=>({el,track:make(rod),fill:make(rod),knob:make(ball)}));
+  const collar=new THREE.TorusGeometry(1.1,.22,12,32),chrome=new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.22});
+  for(const {knob} of sliders){
+    Object.assign(knob.material,{metalness:.65,roughness:.18,envMapIntensity:1.4});
+    const ring=new THREE.Mesh(collar,chrome);ring.castShadow=true;knob.add(ring);
+  }
+  document.body.classList.add('three');
+  let W=0,H=0;
+  (function draw(){
+    requestAnimationFrame(draw);
+    const p=panel.getBoundingClientRect(),css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n).trim();
+    if(!p.width)return;
+    glow.intensity*=.95;
+    if(p.width!==W||p.height!==H){W=p.width;H=p.height;gl.setSize(W,H);cam.right=W;cam.bottom=-H;cam.updateProjectionMatrix();
+      floor.position.set(W/2,-H/2,-22);floor.scale.set(W,H,1);
+      sun.target.position.set(W/2,-H/2,0);sun.position.set(W/2-150,-H/2+250,400);
+      const c=sun.shadow.camera,k=Math.max(W,H)*.75;c.left=c.bottom=-k;c.right=c.top=k;c.far=1500;c.updateProjectionMatrix()}
+    for(const {el,m} of keys){
+      const r=el.getBoundingClientRect(),on=down.has(el),main=el.matches('.btn,#start,[aria-pressed=true]');
+      m.position.set(r.left-p.left+r.width/2,-(r.top-p.top+r.height/2),0);
+      m.geometry=keyShape(Math.round(r.width),Math.round(r.height-4));m.scale.set(1,1,on?.4:1);m.rotation.x=-.42;
+      m.material.color.set(col(main?'--blue':'--soft')).convertSRGBToLinear();
+    }
+    for(const {el,track,fill,knob} of sliders){
+      const r=el.getBoundingClientRect(),show=r.width>0;
+      track.visible=fill.visible=knob.visible=show;if(!show)continue;
+      const t=(el.value-el.min)/(el.max-el.min),x=r.left-p.left,y=-(r.top-p.top+r.height/2),kx=x+9+t*(r.width-18);
+      track.position.set(x+r.width/2,y,0);track.scale.set(r.width,8,8);track.rotation.x=-.5;track.material.color.set(col('--grid')).convertSRGBToLinear();
+      fill.position.set((x+kx)/2,y,6);fill.scale.set(kx-x,8,8);fill.rotation.x=-.5;fill.material.color.set(col('--blue')).convertSRGBToLinear();
+      knob.position.set(kx,y,20);knob.scale.setScalar(10);knob.material.color.set(col('--blue')).convertSRGBToLinear();
+    }
+    gl.render(scene,cam);
+  })();
+})();
+</script>
+<script>
+(()=>{
+  let ac=null,on=true,last=0;
+  function beep(freq,end,len,vol){
+    if(!on)return;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+      const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+      o.type='square';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+len);
+      g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);
+    }catch(e){}
+  }
+  document.addEventListener('click',e=>{if(e.target.matches('button,.btn'))beep(420,110,.07,.08)});
+  document.addEventListener('input',e=>{
+    if(e.target.type!=='range'||Date.now()-last<50)return;
+    last=Date.now();beep(900+Number(e.target.value)*2,700,.025,.04);
+  });
+  const b=document.getElementById('snd');
+  b.addEventListener('click',()=>{on=!on;b.textContent=on?'Sound on':'Sound off';b.setAttribute('aria-pressed',on);beep(600,900,.08,.08)});
+})();
+</script>
+<script>
+for(const [id,clean] of [['hideui',true],['showui',false]])
+  document.getElementById(id).onclick=()=>document.body.classList.toggle('clean',clean);
+</script>
+</body>
+</html>
