@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#042c48">
+<title>Reefscape · 3D Aquarium</title>
+<style>
+@font-face{font-family:Outfit;src:url(Outfit-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#043453;color:white;font:600 15px Outfit,system-ui,sans-serif;overflow:hidden;user-select:none;--mint:#70f7df;--edge:clamp(18px,3vw,42px)}
+#tank{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+#tank:active{cursor:grabbing}
+header,.row,.brand,button,nav{display:flex;align-items:center}
+header{position:fixed;top:max(env(safe-area-inset-top),clamp(18px,3.8vh,36px));left:var(--edge);right:var(--edge);justify-content:space-between;pointer-events:none}
+.brand{font-size:clamp(24px,2.3vw,33px);letter-spacing:-1.2px;gap:10px;text-shadow:0 2px 12px #00345866}
+svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.brand svg{width:1.45em;height:1.34em;color:var(--mint);filter:drop-shadow(0 2px 5px #00365455)}
+.row{gap:10px;pointer-events:auto}
+button{color:inherit;font:inherit;background:transparent;border:0;border-radius:50px;cursor:pointer;justify-content:center;gap:9px;height:46px;padding:0 17px;transition:background .18s,transform .18s,color .18s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.glass{background:rgba(3,25,49,.75);border:1px solid #ccf9ff44;box-shadow:0 6px 28px #00143433,inset 0 1px #fff1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.round{padding:0;width:46px;background-color:#031e3e73}
+button:hover{background-color:#b2faff26}
+.round:hover{background-color:#042f50b8}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+footer{position:fixed;bottom:max(env(safe-area-inset-bottom),clamp(20px,4.7vh,46px));left:50%;transform:translateX(-50%)}
+nav{border-radius:36px;padding:9px;gap:2px}
+#swim,#leave{color:#022e3a;background:var(--mint);padding:0 22px}
+#swim:hover,#leave:hover{background:#a6ffee}
+#feed.pulse{animation:ripple .5s ease-out}
+@keyframes ripple{0%{box-shadow:0 0 0 0 #70f7dfad}100%{box-shadow:0 0 0 14px #70f7df00}}
+.line{height:25px;border-left:1px solid #e6ffff42;margin:0 6px 0 13px}
+[aria-pressed=true] svg,button[aria-expanded=true],.selected{color:var(--mint)}
+#light svg{color:#ffe493}
+.pop{position:absolute;bottom:calc(100% + 12px);border-radius:22px;padding:9px;width:185px;background-color:#03223cec}
+.pop button{width:100%;border-radius:14px;justify-content:start;gap:12px;height:43px}
+.pop .selected:after{content:'✓';margin-left:auto}
+#lights{right:16%}#views{right:0}
+#help{position:fixed;bottom:calc(max(env(safe-area-inset-bottom),clamp(20px,4.7vh,46px)) + 12px);right:var(--edge);height:40px;width:40px}
+#help svg{width:20px}
+dialog{padding:25px 28px;border-radius:24px;color:#fff;width:min(370px,90%)}
+dialog::backdrop{background:#000e2455}
+h2{margin:0 0 20px;letter-spacing:-.5px}dialog p{font:400 15px/1.6 system-ui}dialog button{float:right;height:32px;padding:0}dialog b{color:var(--mint)}
+[hidden]{display:none!important}
+.immersive :is(.brand,footer,#help,#sound,#pause){display:none}
+.immersive header{justify-content:flex-end}.immersive #full{opacity:.4}.immersive #full:hover{opacity:1}
+#error{position:absolute;inset:42% 10% auto;text-align:center;line-height:1.7}
+@media(min-width:711px) and (max-width:960px){
+ nav{padding:7px;font-size:14px}nav button{padding:0 11px;height:41px}#swim{padding:0 17px}
+ .round{width:40px;height:40px}#help{bottom:calc(4.7vh + 9px)}
+}
+@media(max-width:710px){
+ .row{gap:6px}.round,#help{width:37px;height:37px}.round svg{width:18px;height:18px}.brand{gap:6px;font-size:23px}
+ nav button{font-size:12px;flex-direction:column;gap:3px;width:min(17vw,76px);height:53px;padding:0}nav{padding:6px;border-radius:24px;gap:0}#swim{border-radius:19px;padding:0;width:min(18vw,81px)}
+ .line{margin:0 4px}#help{bottom:calc(max(env(safe-area-inset-bottom),clamp(20px,4.7vh,46px)) + 80px)}#lights{right:12%}
+}
+@media(max-height:500px){header{top:12px}footer{bottom:12px}#help{bottom:25px}.pop button{height:35px}}
+.swimming footer,.swimming #pause,body:not(.swimming) #pilot{display:none}
+#pilot{position:fixed;bottom:max(23px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px;border-radius:32px}
+#pilot button{height:41px;font-size:14px}
+#keys{display:flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap;margin:0 9px}
+kbd{font:600 12px Outfit,sans-serif;display:inline-block;border-radius:6px;background:#c4faff1a;border:1px solid #c4faff40;padding:4px 7px}
+kbd:first-child,#keys span+kbd{margin-left:8px}
+.touch{display:none;position:fixed;bottom:98px;touch-action:none}
+#stick{width:98px;height:98px;border-radius:50%;left:var(--edge);place-items:center;background:#03223c62}
+#knob{width:43px;height:43px;border-radius:50%;border:1px solid #fff8;background:#affff7a1;pointer-events:none}
+#depth{right:var(--edge);gap:10px}#depth button{width:46px;height:46px;touch-action:none}
+@media(pointer:coarse),(max-width:820px){
+ .swimming .touch{display:grid}.swimming #keys{display:none}.swimming #help{bottom:auto;top:82px}
+}
+@media(max-width:370px){nav button{font-size:10px}.row{gap:4px}.brand{font-size:20px}}
+@media(max-width:520px){.swimming #help{top:74px}#pilot button{padding:0 13px}}
+@media(max-height:450px){.touch{bottom:18px}#pilot{bottom:14px}.swimming #help{top:57px}}
+</style>
+</head>
+<body>
+<canvas id="tank" aria-label="Interactive 3D coral reef aquarium. Drag to look around and scroll or pinch to zoom." tabindex="0"></canvas>
+<header>
+ <div class="brand"><svg viewBox="0 0 46 40" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 24C8 11 23 8 33 17Q38 11 45 11Q41 20 45 29Q37 28 33 23C24 35 9 36 2 24Z"/><path stroke="#044763" stroke-width="2.5" d="M6 27Q14 29 21 23T34 20"/><circle cx="12" cy="21.5" r="2" stroke="none" fill="#044763"/><circle cx="10" cy="8" r="3"/><circle cx="20" cy="4" r="1.7" fill="currentColor" stroke="none"/></svg>Reefscape</div>
+ <div class="row">
+  <button id="sound" class="glass round" title="Turn sound on" aria-label="Turn sound on"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="m17 10 5 5m0-5-5 5"/></svg></button>
+  <button id="pause" class="glass round" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="playIcon" stroke="none" fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  <button id="full" class="glass round" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path id="corners" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+ </div>
+</header>
+<footer>
+ <nav class="glass" aria-label="Aquarium controls">
+  <button id="swim" title="Swim as a clownfish"><svg viewBox="0 0 24 24"><path d="M2 12q6-10 16-1l4-4-1 5 1 5-4-4Q8 22 2 12Z"/><path d="M11 7.8Q8 12 11 16.2"/><circle cx="6.8" cy="11.6" r=".65" fill="currentColor"/></svg>Swim</button>
+  <span class="line"></span>
+  <button id="feed"><svg viewBox="0 0 24 24"><path d="m3 9 6-6 7 7-6 6zM8 17l9-9M6 6l5 5"/><g fill="currentColor" stroke="none"><circle cx="17" cy="15" r="1.5"/><circle cx="21" cy="18" r="1.35"/><circle cx="14" cy="20" r="1.4"/></g></svg>Feed fish</button>
+  <button id="bubbles" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="5.5"/><circle cx="16" cy="6.5" r="3.5"/><circle cx="19" cy="17" r="2"/><path d="M5.5 14q.4-1 1.6-1.5"/></svg>Bubbles</button>
+  <button id="light" aria-expanded="false" aria-controls="lights"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Lighting</button>
+  <button id="view" aria-expanded="false" aria-controls="views"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>View</button>
+ </nav>
+ <div class="glass pop" id="lights" hidden><button class="selected">Daylight</button><button>Sunset</button><button>Moonlight</button></div>
+ <div class="glass pop" id="views" hidden><button class="selected">Full reef</button><button>Coral garden</button><button>Rock arch</button><button>Drift</button></div>
+</footer>
+<div id="stick" class="touch glass" aria-label="Swim and turn"><div id="knob"></div></div>
+<div id="depth" class="touch">
+ <button class="glass" id="rise" aria-label="Rise"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+ <button class="glass" id="dive" aria-label="Dive"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button>
+</div>
+<section class="glass" id="pilot" aria-label="Swim controls">
+ <div id="keys"><kbd>W</kbd><kbd>S</kbd><span>Swim</span><kbd>A</kbd><kbd>D</kbd><span>Turn</span><kbd>Space</kbd><span>Rise</span><kbd>Shift</kbd><span>Dive</span></div>
+ <button id="pov" title="Switch camera (C)"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>First person</span></button>
+ <button id="leave">Exit swim</button>
+</section>
+<button id="help" class="round glass" title="Controls" aria-label="Controls"><svg viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.75Q12 13 12 15"/><circle cx="12" cy="19.5" r=".7" fill="currentColor"/></svg></button>
+<dialog class="glass" id="guide"><button aria-label="Close" onclick="this.closest('dialog').close()"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><h2>Explore the reef</h2><p><b>Swim</b> as a clownfish. Use W/S to move, A/D to turn, Space to rise and Shift to dive. On touchscreens, use the joystick and arrows.</p><p>Drag to steer and aim up or down. Press <b>C</b> to switch cameras or <b>Esc</b> to exit swim mode.</p><p>In aquarium view, drag to look around, scroll or pinch to zoom, and tap to feed the fish. Choose <b>View → Full reef</b> to reset.</p></dialog>
+<div id="error" hidden>This aquarium needs WebGL. Enable hardware acceleration in your browser and reload.</div>
+<script src="three.min.js"></script>
+<script src="aquarium.js"></script>
+</body>
+</html>
