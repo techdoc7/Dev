@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0a111c">
+  <title>Apex Rush — Stunt Racing</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23ffce00' d='M28 4H48L26 56H6zM50 32H36L27 56H56z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="lobby.css">
+  <link rel="stylesheet" href="touch.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="car" viewBox="0 0 24 24"><path d="M4 10 6.5 5.1q.3-.8 1.4-.8h8.2q1.1 0 1.4.8L20 10l1.4 1.8c.4.6.6 1.1.6 1.7V19h-3v-2H5v2H2v-5.5c0-.6.2-1.1.6-1.7zM2 9l2 1h16l2-1M5.2 13.5h2.5m8.6 0h2.5"/></symbol>
+    <symbol id="maps" viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="2.5"/></symbol>
+    <symbol id="fast" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7" stroke-width="3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8"/></symbol>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3z"/></symbol>
+    <symbol id="roll" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 0-3 6m3-11v5h-5"/><path d="m9 13 3-6 3 6-3 3z"/></symbol>
+    <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 5h10q3 0 4 5l1.4 7c.4 3-2.7 4-4.4 2l-2.7-3H8.7L6 19c-1.7 2-4.8 1-4.4-2L3 10q1-5 4-5zM6 10.5h4M8 8.5v4m7-1h.1m2.9-2.5h.1"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 1v2m6 2 1.5-1.5M12 14l3-4"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 6-3 8-6 8s-6-2-6-8zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-4 1h8"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="m3 22 4-19m0 1c5-4 8 3 15 0l-2 10c-7 3-10-4-15 0"/><path fill="currentColor" stroke="none" d="m7 4 5-.5-1 5-5 .5zm4 4.5 5 1-1 5-5-1zm6-4 5-.5-1 5-5 .5z"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15.5 8.5q3.5 3.5 0 7m3-10q6.5 6.5 0 13"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 9h4l6-5v16l-6-5H2z"/><path d="m16 9 6 6m-6 0 6-6"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.8h4l2-3h6l2 3h4q1 0 1 1.4V19q0 1-1 1H3q-1 0-1-1V8.2q0-1.4 1-1.4z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.7" stroke-linecap="butt" d="M8 4v16m8-16v16"/></symbol>
+    <symbol id="peaks" viewBox="0 0 32 24"><path d="m1 21 11-18 6 10 4-6 9 14zM7 12l4 1 2-3 3 2"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11 1h9l-6.6 9H21L6.3 24l3.2-10H3z"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9z" fill="currentColor"/></symbol>
+  </svg>
+  <main id="game">
+    <canvas id="world" aria-label="Apex Rush 3D race track"></canvas>
+    <div class="vignette"></div><div class="wind"></div>
+    <div id="lobby" data-screen="home">
+      <nav aria-label="Main controls">
+        <button id="guide" title="Controls" aria-label="Controls"><svg><use href="#keys"/></svg></button>
+        <button id="lobbySound" title="Sound (M)" aria-label="Mute sound"><svg><use href="#volume"/></svg></button>
+        <button id="expandView" title="Fullscreen" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button>
+      </nav>
+      <section id="home">
+        <div class="home-main">
+          <div class="hero-title" aria-label="Apex Rush"><span>APEX</span><span>RUSH</span></div>
+          <div class="strap"><i></i>STUNT RACING<i></i></div>
+          <div class="home-actions">
+            <button class="ribbon primary" id="raceNow"><svg><use href="#flag"/></svg><b>Start race</b><svg><use href="#fast"/></svg></button>
+            <button class="ribbon" id="openCars"><svg><use href="#car"/></svg><b>Garage</b><svg><use href="#arrow"/></svg></button>
+            <button class="ribbon" id="openMaps"><svg><use href="#maps"/></svg><b>Maps</b><svg><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="current">
+          <button id="currentCar"><svg><use href="#car"/></svg><span><small>Current car</small><b id="carName"></b></span></button>
+          <button id="currentTrack"><svg><use href="#maps"/></svg><span><small>Map</small><b id="trackName"></b></span></button>
+        </div>
+      </section>
+      <section id="chooser" hidden>
+        <button id="backHome"><svg><use href="#arrow"/></svg> Back</button>
+        <div class="selection">
+          <h2 id="pickTitle"></h2>
+          <div id="options"></div>
+        </div>
+        <div class="selection-detail">
+          <div class="caption" id="category"></div>
+          <h3 id="modelName"></h3>
+          <div id="stats"></div>
+          <button class="ribbon primary" id="useChoice"><b>Select car</b><svg><use href="#fast"/></svg></button>
+        </div>
+        <div id="orbit" aria-label="Drag to rotate car"></div>
+      </section>
+      <div id="status" role="status"></div>
+    </div>
+    <div id="hud" hidden>
+      <section class="race">
+        <h1><svg viewBox="0 0 46 29" class="speed-logo" aria-hidden="true"><path d="M0 29 16 0h7L7 29zm11 0L27 0h7L18 29zm11 0L38 0h8L30 29z"/></svg>APEX<span>RUSH</span></h1>
+        <div class="time"><svg><use href="#clock"/></svg><span id="time">00:00<span>.000</span></span></div>
+        <div class="best"><svg><use href="#cup"/></svg> BEST <span id="best">--:--.---</span></div>
+      </section>
+      <section class="progress">
+        <div><svg><use href="#flag"/></svg> CHECKPOINT <strong id="count">0</strong><span>/ 6</span></div>
+        <div class="track-line"><div id="distance"></div><div id="markers"></div></div>
+      </section>
+      <nav aria-label="Race controls">
+        <button id="respawnBtn" title="Reset to checkpoint (+2 seconds)" aria-label="Reset to checkpoint"><svg><use href="#reset"/></svg></button>
+        <button id="sound" title="Sound (M)" aria-label="Mute sound"><svg><use href="#volume"/></svg></button>
+        <button id="view" title="Change camera (C)" aria-label="Change camera"><svg><use href="#camera"/></svg></button>
+        <button id="pauseBtn" title="Pause (Esc)" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+      </nav>
+      <section class="location">
+        <svg id="map" viewBox="0 0 188 140" aria-label="Course map">
+          <path id="underlay"/><path id="route"/><path id="travelled"/><g id="dots"></g>
+          <path id="cursor" d="M0 -11 8 9 0 5 -8 9z"/>
+        </svg>
+        <div><svg><use href="#peaks"/></svg><span id="locationName">ALPINE PASS</span></div>
+      </section>
+      <section class="telemetry" aria-label="Speed and nitro">
+        <svg id="tach" viewBox="0 0 214 181" aria-hidden="true"></svg>
+        <div class="gear" id="gear">N</div>
+        <div id="speed"><span>00</span>0</div><div class="unit">KM/H</div>
+        <div class="nitro"><svg><use href="#bolt"/></svg><div class="charge"><div id="fuel"></div></div></div>
+      </section>
+      <div id="hint"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</div><div><kbd>Shift</kbd> Nitro</div><div><kbd>Space</kbd> Stunt</div><div><kbd>R</kbd> Reset</div></div>
+      <div id="trick" hidden><kbd>Space</kbd> Barrel roll</div>
+      <div id="message" role="status"></div>
+      <div id="touch">
+        <div class="steer">
+          <button data-key="Space" id="rollBtn" class="special" aria-label="Barrel roll"><svg><use href="#roll"/></svg>Roll</button>
+          <button data-key="KeyA" aria-label="Steer left"><svg><use href="#arrow"/></svg></button>
+          <button data-key="KeyD" aria-label="Steer right"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <div class="pedals">
+          <button data-key="ShiftLeft" class="special" aria-label="Nitro"><svg><use href="#bolt"/></svg>Nitro</button>
+          <button data-key="KeyS" aria-label="Brake">Brake</button>
+          <button data-key="KeyW" aria-label="Accelerate">Gas</button>
+        </div>
+      </div>
+    </div>
+    <section id="menu" hidden>
+      <div class="menu-content">
+        <div class="eyebrow"><svg><use href="#peaks"/></svg> <span id="venueName">ALPINE PASS</span> <b>/</b> TIME TRIAL</div>
+        <h2 id="heading">PAUSED</h2>
+        <div id="controls">
+          <div>Accelerate / brake <span>W / S</span></div><div>Steer <span>A / D</span></div>
+          <div>Nitro <span>Shift</span></div><div>Airborne barrel roll <span>Space</span></div>
+          <div>Respawn <span>R</span></div><div>Camera <span>C</span></div>
+        </div>
+        <div id="touchHelp">Hold <b>Gas</b> and steer with the arrows. Slide up from Gas to <b>Nitro</b> for a boost. Tap <b>Roll</b> during a jump to refill nitro on landing.</div>
+        <button id="touchSwitch" role="switch" aria-checked="false">On-screen controls <i></i></button>
+        <div id="results" hidden></div>
+        <div class="actions">
+          <button id="resume"><svg><use href="#play"/></svg> Resume</button>
+          <button id="restart"><svg><use href="#reset"/></svg> Restart</button>
+        </div>
+        <button id="toHome"><svg><use href="#house"/></svg> Main menu</button>
+        <details><summary>Credits</summary><p>Car models by SDC Performance, SRT Performance, DisneyCars, JK3Dstudios, Lexyc16, vicent091036 and ALIEEEN, adapted under CC BY 4.0. Three.js · Poly Haven · Unsplash · Barlow. <a href="CREDITS.md" target="_blank">Asset details</a></p></details>
+      </div>
+    </section>
+    <div id="loading"><div><h1>APEX<span>RUSH</span></h1><div id="loading-info">Preparing the track</div><progress></progress></div></div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
