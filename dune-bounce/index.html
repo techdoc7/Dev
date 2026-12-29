@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Dune Bounce — a UE5-look three.js ball jumper</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23127384'/%3E%3Cpath d='M5 27a30 30 0 0 1 54 0z' fill='%23e5603a'/%3E%3Cpath d='M4 34h56a28 28 0 0 1-56 0z' fill='%23f4e4ca'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23ffc163' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="description" content="Dune Bounce: a 3D ball jumping game in three.js with a UE5-style pipeline (physical sky, CSM sun shadows, GTAO, SSR, TAA, bloom, ACES).">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="loading" data-state="loading">
+
+<div id="hud">
+  <header id="topbar">
+    <div class="chip" id="coin-chip" title="Sun coins">
+      <span class="coin-ico" aria-hidden="true"></span>
+      <b id="coin-count">0</b><span class="dim">/ <span id="coin-total">0</span></span>
+    </div>
+    <div id="progress" aria-hidden="true">
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+        <div id="progress-ball"></div>
+        <div id="progress-gate"></div>
+      </div>
+    </div>
+    <div class="chip" id="timer-chip"><span class="dim">TIME</span> <b id="timer">0:00.0</b></div>
+  </header>
+
+  <div id="toast" role="status"></div>
+
+  <section id="start-screen" class="screen">
+    <div class="panel title-panel">
+      <p class="eyebrow">A golden-hour ball jump</p>
+      <h1>Dune <span>Bounce</span></h1>
+      <p class="lede">Hop your orb across the floating ruins, gather sun coins and leap through the Sun Gate.</p>
+      <div class="controls">
+        <div class="control"><span class="keys"><kbd>A</kbd><kbd>D</kbd> / <kbd>&larr;</kbd><kbd>&rarr;</kbd></span><span>Steer</span></div>
+        <div class="control"><span class="keys"><kbd>Space</kbd> / <kbd>&uarr;</kbd> / <kbd>W</kbd></span><span>Jump</span></div>
+        <div class="control"><span class="keys"><kbd>R</kbd></span><span>Restart run</span></div>
+        <div class="control"><span class="keys"><kbd>M</kbd></span><span>Mute sound</span></div>
+      </div>
+      <button id="btn-start" class="btn primary" type="button" disabled>Warming up the sun&hellip;</button>
+      <div class="meta-row">
+        <span class="meta-label">Graphics</span>
+        <div id="quality-switch" class="seg">
+          <a href="#" data-q="low">Low</a><a href="#" data-q="medium">Medium</a><a href="#" data-q="high">High</a><a href="#" data-q="epic">Epic</a>
+        </div>
+        <span class="meta-label">Mood</span>
+        <div id="preset-switch" class="seg">
+          <a href="#" data-p="goldenHour">Golden hour</a><a href="#" data-p="day">Day</a><a href="#" data-p="overcast">Overcast</a><a href="#" data-p="night">Night</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div class="panel end-panel">
+      <p class="eyebrow">Course clear</p>
+      <h2>Through the Sun Gate!</h2>
+      <div class="stats">
+        <div><span class="stat-label">Time</span><b id="end-time">0:00.0</b></div>
+        <div><span class="stat-label">Sun coins</span><b id="end-coins">0 / 0</b></div>
+        <div><span class="stat-label">Tumbles</span><b id="end-falls">0</b></div>
+      </div>
+      <p id="end-note" class="note"></p>
+      <button id="btn-again" class="btn primary" type="button">Run again <kbd>R</kbd></button>
+    </div>
+  </section>
+
+  <div id="hint">
+    <span><kbd>A</kbd><kbd>D</kbd> steer</span>
+    <span><kbd>Space</kbd> jump</span>
+    <span><kbd>R</kbd> restart</span>
+  </div>
+
+  <div id="touch">
+    <div class="touch-pad">
+      <button id="touch-left" type="button" aria-label="Steer left">&#9664;</button>
+      <button id="touch-right" type="button" aria-label="Steer right">&#9654;</button>
+    </div>
+    <button id="touch-jump" type="button" aria-label="Jump">Jump</button>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="loading-sun"></div>
+  <p id="loading-text">Warming up the sun&hellip;</p>
+  <p id="loading-error" hidden></p>
+</div>
+
+<script src="./game.js"></script>
+</body>
+</html>
