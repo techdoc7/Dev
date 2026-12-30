@@ -1,0 +1,11 @@
+{
+  "name": "eat-the-earth",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/game.js --bundle --minify --outfile=game.bundle.js",
+    "watch": "npm run build -- --watch"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.11" }
+}

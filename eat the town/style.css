@@ -1,0 +1,63 @@
+@font-face{font-family:Lilita;src:url(LilitaOne.ttf)}
+@font-face{font-family:Lucky;src:url(LuckiestGuy.ttf)}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1b2042;--rim:rgba(255,255,255,.94);--pad:clamp(18px,2vw,38px);font-size:clamp(12px,min(1.06vw,1.74vh),19px)}
+body{margin:0;background:#86d9ff;color:#fff;font-family:Lilita,Arial,sans-serif;touch-action:none;overflow:hidden}
+#game,#hud,#overlay{position:fixed;inset:0;width:100%;height:100%;height:100dvh}
+#game{cursor:grab;outline:none}
+#game:active{cursor:grabbing}
+#hud{pointer-events:none}
+.symbols{position:absolute;width:0;height:0}
+svg{display:block;overflow:visible;fill:currentColor}
+h1{position:absolute;top:1.26rem;left:var(--pad);margin:0;transform:rotate(-6deg);font:normal 1rem Lucky,sans-serif;width:10.7rem;filter:drop-shadow(0 .2rem 0 #23375538)}
+.plate,.circle{border:.19rem solid var(--rim);box-shadow:0 .24rem 0 #1924466b,0 .3rem .65rem #22234d2e,inset 0 .16rem 0 #ffffff26;background:linear-gradient(#343b63,#202443 82%)}
+.plate{position:absolute;border-radius:3.5rem;padding:.62rem 1.48rem .75rem 4.7rem;text-transform:uppercase;line-height:1;color:white;text-shadow:0 .13em 0 #141530}
+.badge{position:absolute;left:-.55rem;top:50%;width:5.25rem;height:5.25rem;transform:translateY(-50%);filter:drop-shadow(.1rem .13rem 0 #18163766)}
+#goal{left:50%;transform:translateX(-50%);top:1.7rem;width:23.5rem}
+.line{display:flex;align-items:center;justify-content:space-between;gap:.5rem;letter-spacing:.03em;font-size:1.14rem}
+b{font-weight:normal;color:#ffe339;font-size:1.38rem;letter-spacing:0}
+.track{width:100%;height:1.02rem;margin-top:.32rem;background:#101630;box-shadow:0 .09rem 0 #ffffff2e;border-radius:1rem;overflow:hidden;border:.17rem solid #101630}
+.track>div{height:100%;width:0;background:linear-gradient(#b1ff56 8%,#72ea3b 30%,#36c953);border-radius:1rem;transition:width .3s ease-out}
+.tools{display:flex;position:absolute;top:1.85rem;right:var(--pad);gap:.8rem}
+button{font:inherit;color:inherit;cursor:pointer;pointer-events:all;padding:0;outline:none;transition:transform .14s,filter .14s;touch-action:none}
+button:focus-visible{outline:.22rem solid #fff478;outline-offset:.22rem}
+button:hover{transform:translateY(-2px);filter:brightness(1.13)}
+button:active,#boost.active{transform:scale(.92)}
+.circle{width:3.3rem;height:3.3rem;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.circle svg{width:1.78rem;height:1.78rem}
+#size{bottom:2.25rem;left:calc(var(--pad) + .52rem);min-width:12.55rem;padding:.77rem 1.16rem .77rem 4.25rem;white-space:nowrap}
+#size .badge{width:4.88rem;height:4.88rem;left:-.99rem}
+#size b{font-size:1.52rem;color:#fff;text-transform:lowercase}
+#size .line span{color:#e1b7ff;font-size:1.04rem}
+#boost{position:absolute;bottom:1.65rem;right:var(--pad);border:0;background:none;width:5.35rem;height:5.35rem;filter:drop-shadow(0 .25rem .07rem #1c274a59)}
+#boost.active{filter:brightness(1.23) drop-shadow(0 0 .65rem #ffe834)}
+#boost.empty{filter:grayscale(.8)}
+#help{position:absolute;bottom:2.22rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;gap:.6rem;padding:.66rem 1.24rem .8rem;background:#141733a6;border-radius:3rem;font-size:1.12rem;text-shadow:0 .13rem .1rem #10173166;transition:opacity .6s}
+#help.fade{opacity:0}
+.keys{display:flex;gap:.2rem}
+kbd{font:1rem/1.5rem Lilita;text-align:center;color:var(--ink);text-shadow:none;background:#fff;border-radius:.32rem;min-width:1.53rem;box-shadow:0 .16rem 0 #c5c9e0,0 .26rem .1rem #191c3480}
+kbd.wide{padding:0 .62rem;text-transform:uppercase;font-size:.9rem}
+i{width:2px;height:1.32rem;margin:0 .3rem;background:#ffffff66;border-radius:1px}
+.mobile{display:none}
+#stick{display:none;position:absolute;width:108px;height:108px;border-radius:50%;background:#25264b69;border:3px solid #fffa;place-items:center}
+#stick div{height:46px;width:46px;border-radius:50%;background:#fff;box-shadow:0 4px #0003}
+#message{position:absolute;top:19%;left:50%;transform:translateX(-50%);width:92%;text-align:center;font:2rem Lucky;letter-spacing:.02em;-webkit-text-stroke:.4rem var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .17rem 0 var(--ink))}
+#message.pop{animation:pop .26s ease-out}
+@keyframes pop{from{scale:.9;opacity:0}}
+#overlay{background:#151b40a6;display:grid;place-items:center;backdrop-filter:blur(5px);padding:3.5rem 1rem 1rem;overflow:auto}
+[hidden]{display:none!important}
+.modal{position:relative;text-align:center;background:linear-gradient(#38436e,#222342);border:.26rem solid #fff;box-shadow:0 .6rem 0 #171b36,0 1rem 3rem #10122777;border-radius:2rem;width:min(25rem,95vw);padding:3.6rem 1.7rem 1.4rem;animation:pop .22s ease-out}
+.mascot{position:absolute;width:7rem;height:7rem;top:-4rem;left:50%;transform:translateX(-50%)}
+h2{font:2.5rem/1 Lucky;margin:.5rem auto;color:#ffe641;text-shadow:0 .18rem 0 #161a37}
+.modal p{font-size:1.15rem;line-height:1.25;margin:1rem auto}
+#summary{color:#beff8a}
+#instructions{margin-bottom:1.6rem}
+#instructions div{display:flex;justify-content:space-between;margin:.4rem 0;color:#edeaff}
+strong{font-weight:400;color:#ffd843}
+.modal button{display:block;width:95%;margin:.6rem auto 0;border:0;font-size:1.3rem;border-radius:1.6rem;padding:.55rem 1rem .65rem}
+.primary{background:#ffde38;color:#211e41;box-shadow:0 .25rem 0 #dd891e,inset 0 .2rem 0 #fff792}
+.secondary{background:transparent}
+@media (pointer:coarse),(max-width:740px){.mobile{display:inline}#help .keys,#help .desktop,#help i,#help kbd{display:none}}
+@media (max-width:740px){:root{font-size:clamp(10px,2.1vw,13px);--pad:1.2rem}h1{width:9.1rem;top:1.5rem}#goal{width:19rem;padding-left:4.3rem}.badge{width:4.6rem;height:4.6rem}.tools{gap:.5rem}#size{width:13.4rem}.line,#size .line span{font-size:1rem}#size b{font-size:1.25rem}}
+@media (max-width:485px){:root{font-size:clamp(9px,2.53vw,12px)}h1{width:8.8rem;left:.85rem;top:1.6rem}#goal{left:52%;width:17rem;padding-right:1.15rem;padding-left:3.85rem}.tools{top:2rem}.circle{width:3.08rem;height:3.08rem}.badge{width:4.3rem;height:4.3rem}.line{font-size:.93rem}#help{bottom:10rem;font-size:1.35rem}#boost{width:7.1rem;height:7.1rem}#size{bottom:3rem}}
+@media(max-height:550px){:root{font-size:10px}#goal{top:1rem}.tools{top:1.2rem}h1{width:9rem;top:.8rem}#size,#help,#boost{bottom:1.35rem}.modal{font-size:12px}#message{top:24%}}

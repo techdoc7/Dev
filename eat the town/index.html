@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#58c4fa">
+  <title>Eat the Earth!</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='27' font-size='27'>🌎</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Eat the Earth. Move with WASD, arrow keys or drag. Hold Space to boost. Escape to pause."></canvas>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="soundIcon" viewBox="0 0 32 32">
+        <path d="M3 12q0-2 2-2h5l6-5q3-2 3 1v20q0 3-3 1l-6-5H5q-2 0-2-2z"/>
+        <path d="M22 11q4 5 0 10M26 7q7 9 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="muteIcon" viewBox="0 0 32 32">
+        <path d="M2 12q0-2 2-2h5l6-5q3-2 3 1v20q0 3-3 1l-6-5H4q-2 0-2-2z"/>
+        <path d="m22 12 7 8m0-8-7 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="pauseIcon" viewBox="0 0 32 32"><rect x="6.5" y="5" rx="2.6" width="7" height="22"/><rect x="18.5" y="5" rx="2.6" width="7" height="22"/></symbol>
+      <symbol id="globe" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="41" fill="#182444"/>
+        <circle cx="44" cy="43" r="36.7" fill="#1983ea"/>
+        <circle cx="43" cy="39" r="33" fill="#17bafe"/>
+        <path fill="#1079c6" d="M12 51q14 15 34 14 23-1 34-24-2 39-36 39-24 0-32-29"/>
+        <path fill="#43b548" d="M8 40Q10 16 34 10l6 6 10 3-4 8-8 3-1 5-7 2-1 6-7-1 2 7 11 2 6-5 19 12-5 9-9 2-4 9-6-2-4-14-5-3-1-6-12-5zm53-24 9 6 9 15-3 11-6-1-3-7-8-1-4-6 6-5-3-6z"/>
+        <path fill="#87e643" d="M8 36Q12 14 34 8l6 6 9 3-4 7-9 3-1 6-8 1v5l-7-1 1 9-7-3zm21 14 10-5 16 9-2 7-10 4-3 8-4-2-4-13-5-2zm32-37q12 6 17 21l-3 9-6-8-9 1-4-6 6-4-3-6z"/>
+        <path d="M13 33Q18 15 37 12" fill="none" stroke="#fff" opacity=".65" stroke-linecap="round" stroke-width="4"/>
+      </symbol>
+      <symbol id="portrait" viewBox="0 0 92 92">
+        <defs><linearGradient id="plum" x2=".15" y2="1"><stop stop-color="#d991ff"/><stop offset=".5" stop-color="#9d4bf8"/><stop offset="1" stop-color="#6822c4"/></linearGradient></defs>
+        <circle cx="46" cy="46" r="43" fill="#222447"/>
+        <circle cx="46" cy="46" r="37.5" fill="#5d3caa" stroke="#c491ff" stroke-width="4"/>
+        <g transform="rotate(-9 46 46)">
+          <path d="M22 32Q10 21 18 8q3-4 5 1l14 11m18 1L70 9q3-3 4 1 5 12-4 23" fill="#c28dff" stroke="#32204f" stroke-linejoin="round" stroke-width="4"/>
+          <ellipse cx="46" cy="50" rx="35" ry="32" fill="url(#plum)" stroke="#332054" stroke-width="3.5"/>
+          <path d="M26 31q5-6 14-7" fill="none" stroke="#efcaff" stroke-linecap="round" stroke-width="4"/>
+          <g fill="#211633"><ellipse cx="32" cy="44" rx="4.6" ry="6.6"/><ellipse cx="60" cy="44" rx="4.6" ry="6.6"/><path d="M28 55q18 4 36 0c-4 26-33 26-36 0"/></g>
+          <path fill="#ff5588" d="M36 68q9-9 20 0-9 8-20 0"/>
+          <g fill="white"><path d="m32 56 8 1-5 6zm20 1 8-1-3 7z"/><circle cx="31" cy="42" r="1.9"/><circle cx="59" cy="42" r="1.9"/></g>
+          <g fill="#ff82c8"><ellipse cx="24" cy="52" rx="5" ry="2.8"/><ellipse cx="68" cy="52" rx="5" ry="2.8"/></g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="hud">
+    <h1 aria-label="Eat the Earth!">
+      <svg viewBox="0 0 230 126" aria-hidden="true">
+        <defs>
+          <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff87e"/><stop offset=".5" stop-color="#ffe12b"/><stop offset="1" stop-color="#ffb111"/></linearGradient>
+          <g id="logo" text-anchor="middle" stroke-linejoin="round">
+            <text x="111" y="54" font-size="50" textLength="151" lengthAdjust="spacingAndGlyphs">EAT THE</text>
+            <text x="116" y="110" font-size="74" textLength="205" lengthAdjust="spacingAndGlyphs" fill="url(#gold)">EARTH!</text>
+          </g>
+        </defs>
+        <g stroke="#172042" stroke-linejoin="round" stroke-width="5" fill="#ffe038"><path d="M30 39 7 31l8-12zm172-1 19-15 5 12zm-6-10 6-22 12 6z"/></g>
+        <use href="#logo" stroke="#172042" stroke-width="14" y="6"/>
+        <use href="#logo" stroke="#172042" stroke-width="14"/>
+        <use href="#logo" fill="white"/>
+      </svg>
+    </h1>
+    <section id="goal" class="plate">
+      <svg class="badge" aria-hidden="true"><use href="#globe"/></svg>
+      <div class="line"><span>Earth eaten</span><b id="percent">0%</b></div>
+      <div class="track"><div id="progress"></div></div>
+    </section>
+    <div class="tools">
+      <button id="sound" class="circle" aria-label="Mute sounds" title="Mute sounds (M)"><svg><use href="#soundIcon"/></svg></button>
+      <button id="pause" class="circle" aria-label="Pause" title="Pause (Esc)"><svg><use href="#pauseIcon"/></svg></button>
+    </div>
+    <section id="size" class="plate">
+      <svg class="badge" aria-hidden="true"><use href="#portrait"/></svg>
+      <div class="line"><span>Size</span><b id="meters">1.0 m</b></div>
+    </section>
+    <div id="help">
+      <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="desktop">Move</span>
+      <i></i><kbd class="wide">Space</kbd><span class="desktop">Boost</span>
+      <span class="mobile">Drag to move</span>
+    </div>
+    <button id="boost" aria-label="Hold to boost" title="Hold to boost (Space)">
+      <svg viewBox="0 0 110 110" aria-hidden="true">
+        <circle cx="55" cy="55" r="51" fill="#202445" stroke="#fff" stroke-width="3"/>
+        <circle id="fuel" cx="55" cy="55" r="43" fill="#383565" stroke="#ffda29" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 55 55)"/>
+        <path d="M58 20 30 60h19l-6 27 36-43H58l11-24Z" fill="#ee8726" stroke="#161837" stroke-linejoin="round" stroke-width="8"/>
+        <path d="M55 18 30 57h20l-7 26 36-43H58l11-22Z" fill="url(#gold)" stroke="#fff7a2" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div id="stick"><div></div></div>
+    <div id="message" role="status"></div>
+  </main>
+  <div id="overlay" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="heading">
+      <svg class="mascot"><use href="#portrait"/></svg>
+      <h2 id="heading">Paused</h2>
+      <p id="summary"></p>
+      <div id="instructions">
+        <p>Eat smaller things to grow. Get big enough to swallow the planet!</p>
+        <div><strong>Move</strong> WASD, arrows or drag</div>
+        <div><strong>Boost</strong> Hold Space or ⚡</div>
+      </div>
+      <button class="primary" id="resume">Resume</button>
+      <button class="secondary" id="restart">Restart</button>
+    </section>
+  </div>
+  <noscript>Enable JavaScript to play Eat the Earth!</noscript>
+  <script src="game.bundle.js"></script>
+</body>
+</html>
